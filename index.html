@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var cs = localStorage.getItem('bz-color-scheme');
+        if (cs === 'light' || cs === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = cs;
+        }
+        var lang = localStorage.getItem('bz-lang');
+        if (lang === 'zh' || lang === 'en') {
+          document.documentElement.dataset.lang = lang;
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>Bakey Zhang (Cong Zhang) — AI Architecture &amp; Agent Infrastructure</title>
+  <meta name="description" content="Independent research and open-source systems by Bakey Zhang (Cong Zhang): Pointer-Slot Decoding (PSD 2.0), deterministic MCP tool routing (mcp-sifter), and verifiable AI agent infrastructure.">
+  <meta property="og:title" content="Bakey Zhang (Cong Zhang) — AI Architecture & Agent Infrastructure">
+  <meta property="og:description" content="Open-source systems, technical specifications, and reproducible benchmarks on static-KV memory geometry, deterministic tool routing, and runtime agent safety.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bakeyzhang.dev/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E40AF'/%3E%3Cpath d='M9 8h8.5c3 0 5 1.5 5 4 0 1.6-.9 2.9-2.4 3.4 1.9.5 3.1 2 3.1 4 0 2.9-2.3 4.6-5.7 4.6H9V8zm3.6 6.2h4.2c1.4 0 2.2-.7 2.2-1.8s-.8-1.8-2.2-1.8h-4.2v3.6zm0 7.1h4.6c1.6 0 2.5-.7 2.5-2s-.9-2.1-2.5-2.1h-4.6v4.1z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#F4F7FA, #0C121E);
+      --surface: light-dark(#FFFFFF, #131C2E);
+      --surface-subtle: light-dark(#EAF0F6, #192438);
+      --surface-code: light-dark(#EDF2F7, #0F1726);
+      --ink: light-dark(#111827, #EEF2F7);
+      --ink-secondary: light-dark(#334155, #C4D0E0);
+      --ink-muted: light-dark(#506075, #8EA0B8);
+      --border: light-dark(#D5DFEA, #243248);
+      --border-strong: light-dark(#B6C5D6, #354764);
+
+      --cobalt: light-dark(#1E40AF, #60A5FA);
+      --cobalt-hover: light-dark(#1E3A8A, #93C5FD);
+      --cobalt-ink: light-dark(#FFFFFF, #091936);
+      --cobalt-wash: light-dark(#EFF4FF, rgba(96, 165, 250, 0.13));
+      --cobalt-border: light-dark(#BFDBFE, rgba(96, 165, 250, 0.32));
+
+      --verdigris: light-dark(#0A6B63, #2DD4BF);
+      --verdigris-hover: light-dark(#085650, #5EEAD4);
+      --verdigris-ink: light-dark(#FFFFFF, #042523);
+      --verdigris-wash: light-dark(#ECFDF9, rgba(45, 212, 191, 0.12));
+      --verdigris-border: light-dark(#A7F3D0, rgba(45, 212, 191, 0.30));
+
+      --ochre: light-dark(#9A4A0B, #F59E0B);
+      --ochre-wash: light-dark(#FFF8EB, rgba(245, 158, 11, 0.12));
+      --ochre-border: light-dark(#FDE68A, rgba(245, 158, 11, 0.30));
+
+      --header-bg: light-dark(rgba(244, 247, 250, 0.90), rgba(12, 18, 30, 0.90));
+      --shadow-sm: light-dark(0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(0, 0, 0, 0.38));
+
+      --font-serif: 'Source Serif 4', Georgia, 'Songti SC', 'Noto Serif SC', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --max-w: 1120px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-width: thin;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 4.5rem;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      caret-color: var(--cobalt);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    html[data-lang="zh"] body { line-height: 1.78; }
+    html[data-lang="en"] [data-zh],
+    html[data-lang="zh"] [data-en] { display: none !important; }
+
+    ::selection {
+      background: var(--cobalt-wash);
+      color: var(--cobalt);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    a {
+      color: var(--cobalt);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color 0.16s var(--ease-out);
+    }
+    a:hover { color: var(--cobalt-hover); }
+
+    code, .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 1rem;
+      inset-block-start: -3.5rem;
+      z-index: 200;
+      padding: 0.5rem 0.9rem;
+      background: var(--cobalt);
+      color: var(--cobalt-ink);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { inset-block-start: 0.75rem; }
+
+    .container {
+      width: min(100%, var(--max-w));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 50;
+      padding-inline: 1rem;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-block-size: 3.75rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+    .brand:hover { color: var(--cobalt); }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.4rem 0.65rem;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+    .header-nav a:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-inline-size: 2.35rem;
+      min-block-size: 2.2rem;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.16s var(--ease-out), background 0.16s var(--ease-out);
+    }
+    .ctrl-btn:hover {
+      border-color: var(--cobalt);
+      background: var(--surface-subtle);
+    }
+    .ctrl-btn svg { inline-size: 1rem; block-size: 1rem; flex-shrink: 0; }
+
+    /* Two-state color-scheme toggle controlled purely by CSS + meta */
+    .theme-btn .opt-light { display: none; }
+    .theme-btn .opt-dark { display: inline-flex; align-items: center; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-btn .opt-dark { display: none; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-btn .opt-light { display: inline-flex; align-items: center; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .opt-dark { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .opt-light { display: inline-flex; align-items: center; }
+
+    /* Masthead / First Viewport */
+    .masthead {
+      padding: 3.5rem 1rem 3.25rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 4.5vw, 3.75rem);
+      align-items: start;
+    }
+
+    .masthead h1 {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .masthead-lead {
+      margin: 0 0 1.6rem;
+      max-inline-size: 60ch;
+      font-size: 1.1rem;
+      line-height: 1.64;
+      color: var(--ink-secondary);
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+      margin-block-end: 1.5rem;
+    }
+
+    .btn-cobalt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 2.6rem;
+      padding: 0.52rem 1.15rem;
+      border: 1px solid var(--cobalt);
+      border-radius: var(--radius-sm);
+      background: var(--cobalt);
+      color: var(--cobalt-ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+    }
+    .btn-cobalt:hover {
+      background: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+      color: var(--cobalt-ink);
+    }
+
+    .btn-verdigris {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 2.6rem;
+      padding: 0.52rem 1.15rem;
+      border: 1px solid var(--verdigris);
+      border-radius: var(--radius-sm);
+      background: var(--verdigris);
+      color: var(--verdigris-ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+    }
+    .btn-verdigris:hover {
+      background: var(--verdigris-hover);
+      border-color: var(--verdigris-hover);
+      color: var(--verdigris-ink);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 2.6rem;
+      padding: 0.52rem 1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: border-color 0.16s var(--ease-out), background 0.16s var(--ease-out);
+    }
+    .btn-outline:hover {
+      border-color: var(--cobalt);
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .identity-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+    .identity-links a {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+    .identity-links a:hover { color: var(--cobalt); }
+
+    /* Calm Research Directory Index (replaces top-down hierarchy flowchart) */
+    .index-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .index-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block-end: 0.7rem;
+      border-block-end: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .index-head span:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .index-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .index-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.75rem;
+      border-block-end: 1px solid var(--border);
+    }
+    .index-item:last-child {
+      border-block-end: 0;
+      padding-block-end: 0.15rem;
+    }
+
+    .index-item a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .index-item a:hover { color: var(--cobalt); text-decoration: underline; }
+    .index-item .index-sub {
+      display: block;
+      margin-block-start: 0.12rem;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+    .index-host {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .index-host.host-cobalt { color: var(--cobalt); }
+    .index-host.host-verdigris { color: var(--verdigris); }
+    .index-host.host-ochre { color: var(--ochre); }
+
+    /* Sections */
+    .band {
+      padding: 3.75rem 1rem;
+      border-block-end: 1px solid var(--border);
+    }
+    .band-muted { background: var(--surface); }
+
+    .band-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      margin-block-end: 1.85rem;
+    }
+
+    .band-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .band-head p {
+      margin: 0;
+      max-inline-size: 56ch;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Editorial Monograph Ledger */
+    .ledger { border-block-start: 1px solid var(--border-strong); }
+
+    .ledger-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+      gap: 1.25rem 2.5rem;
+      padding-block: 2rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .ledger-meta h3 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .ledger-meta h3 code {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--verdigris);
+    }
+
+    .ledger-domain {
+      display: inline-block;
+      margin-block-end: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+    .ledger-domain:hover { color: var(--cobalt); }
+
+    .status-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-block-start: 0.25rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+    .tag-live {
+      background: var(--verdigris-wash);
+      border-color: var(--verdigris-border);
+      color: var(--verdigris);
+    }
+    .tag-cobalt {
+      background: var(--cobalt-wash);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt);
+    }
+    .tag-progress {
+      background: var(--ochre-wash);
+      border-color: var(--ochre-border);
+      color: var(--ochre);
+    }
+
+    .ledger-body p {
+      margin: 0 0 1.15rem;
+      max-inline-size: 68ch;
+      color: var(--ink-secondary);
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem 1.25rem;
+      margin: 0 0 1.3rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+    }
+
+    .spec-strip dt {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      margin-block-end: 0.15rem;
+    }
+
+    .spec-strip dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 1.2rem;
+    }
+
+    .entry-actions a.action-main {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.3rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .entry-actions a.action-cobalt {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: var(--cobalt-ink);
+    }
+    .entry-actions a.action-cobalt:hover {
+      background: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+      color: var(--cobalt-ink);
+    }
+    .entry-actions a.action-verdigris {
+      background: var(--verdigris);
+      border-color: var(--verdigris);
+      color: var(--verdigris-ink);
+    }
+    .entry-actions a.action-verdigris:hover {
+      background: var(--verdigris-hover);
+      border-color: var(--verdigris-hover);
+      color: var(--verdigris-ink);
+    }
+    .entry-actions a.action-text {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Active Research Tracks */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .track-sheet {
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+    }
+
+    .track-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 0.65rem;
+    }
+
+    .track-sheet h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .track-sheet p {
+      margin: 0 0 1rem;
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+    }
+
+    .track-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-block-start: 0.85rem;
+      border-block-start: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 2.5rem 1rem 3rem;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: var(--cobalt);
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .masthead-grid,
+      .ledger-entry,
+      .tracks-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .header-nav { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .spec-strip {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.65rem;
+      }
+      .masthead-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span data-en>Skip to content</span>
+    <span data-zh>跳至正文</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://bakeyzhang.dev/" aria-current="page">bakeyzhang.dev</a>
+
+      <nav aria-label="Primary">
+        <ul class="header-nav">
+          <li>
+            <a href="#published">
+              <span data-en>Published</span>
+              <span data-zh>已发布项目</span>
+            </a>
+          </li>
+          <li>
+            <a href="#in-progress">
+              <span data-en>In Progress</span>
+              <span data-zh>在研方向</span>
+            </a>
+          </li>
+          <li><a href="https://psd.bakeyzhang.dev/">PSD 2.0</a></li>
+          <li><a href="https://mcpsifter.bakeyzhang.dev/">mcp-sifter</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="ctrl-btn" id="lang-toggle" aria-label="Switch language">
+          <span data-en>中文</span>
+          <span data-zh>EN</span>
+        </button>
+        <button type="button" class="ctrl-btn theme-btn" id="theme-toggle">
+          <span class="opt-dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="opt-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="masthead">
+      <div class="container masthead-grid">
+        <div>
+          <h1>Bakey Zhang</h1>
+          <p class="masthead-lead">
+            <span data-en>Independent research and open-source engineering by Cong Zhang (Bakey Zhang) on static-KV memory geometry, deterministic tool routing, and verifiable AI agent infrastructure.</span>
+            <span data-zh>张聪（Bakey Zhang），独立研究者与系统工程师，聚焦静态 KV 内存几何、确定性工具路由与可验证的 AI 智能体基础设施。</span>
+          </p>
+
+          <div class="masthead-actions">
+            <a class="btn-cobalt" href="https://psd.bakeyzhang.dev/">
+              <span data-en>Read PSD 2.0</span>
+              <span data-zh>阅读 PSD 2.0 架构</span>
+            </a>
+            <a class="btn-verdigris" href="https://mcpsifter.bakeyzhang.dev/">
+              <span data-en>Explore mcp-sifter</span>
+              <span data-zh>进入 mcp-sifter</span>
+            </a>
+            <a class="btn-outline" href="https://github.com/yes999zc">GitHub (@yes999zc)</a>
+          </div>
+
+          <ul class="identity-links">
+            <li>
+              <a href="https://doi.org/10.5281/zenodo.25436807">
+                <span data-en>Zenodo Concept DOI: 10.5281/zenodo.25436807</span>
+                <span data-zh>Zenodo 永久概念 DOI：10.5281/zenodo.25436807</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/yes999zc/mcp-sifter">
+                <span data-en>Open-Source Repositories (Apache-2.0)</span>
+                <span data-zh>开源仓库（Apache-2.0）</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="index-sheet" aria-label="Project directory">
+          <div class="index-head">
+            <span data-en>Open-Source Directory</span>
+            <span data-zh>公开项目索引</span>
+            <span>*.bakeyzhang.dev</span>
+          </div>
+          <ul class="index-list">
+            <li class="index-item">
+              <div>
+                <a href="https://psd.bakeyzhang.dev/">Pointer-Slot Decoding (PSD 2.0)</a>
+                <span class="index-sub">
+                  <span data-en>White-box static-KV architecture &amp; 9-module suite (M1–M9)</span>
+                  <span data-zh>白盒静态 KV 架构规范与 9 模块验证套件（M1–M9）</span>
+                </span>
+              </div>
+              <span class="index-host host-cobalt">psd.*</span>
+            </li>
+            <li class="index-item">
+              <div>
+                <a href="https://mcpsifter.bakeyzhang.dev/"><code>mcp-sifter</code></a>
+                <span class="index-sub">
+                  <span data-en>Zero-training MCP tool router &amp; runtime safety proxy</span>
+                  <span data-zh>零微调 MCP 工具路由与运行时安全代理</span>
+                </span>
+              </div>
+              <span class="index-host host-verdigris">mcpsifter.*</span>
+            </li>
+            <li class="index-item">
+              <div>
+                <a href="#in-progress">Native-KV MCP</a>
+                <span class="index-sub">
+                  <span data-en>Single-pass open-weight routing engine</span>
+                  <span data-zh>开源权重单遍静态 KV 路由引擎</span>
+                </span>
+              </div>
+              <span class="index-host host-ochre">
+                <span data-en>In progress</span>
+                <span data-zh>研发中</span>
+              </span>
+            </li>
+            <li class="index-item">
+              <div>
+                <a href="#in-progress">
+                  <span data-en>Embodied Robotics</span>
+                  <span data-zh>具身智能与边缘规划</span>
+                </a>
+                <span class="index-sub">
+                  <span data-en>Edge multi-step planning &amp; 3D spatial grounding</span>
+                  <span data-zh>边缘端多步任务规划与三维空间锚定</span>
+                </span>
+              </div>
+              <span class="index-host host-ochre">
+                <span data-en>In progress</span>
+                <span data-zh>研发中</span>
+              </span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band" id="published">
+      <div class="container">
+        <div class="band-head">
+          <h2>
+            <span data-en>Published Systems &amp; Technical Reports</span>
+            <span data-zh>已公开发布的系统与技术报告</span>
+          </h2>
+          <p>
+            <span data-en>Open-source architecture specifications, reproducible verification suites, and production infrastructure.</span>
+            <span data-zh>开源系统架构、可复现验证套件与生产级基础设施工具。</span>
+          </p>
+        </div>
+
+        <div class="ledger">
+          <article class="ledger-entry" id="entry-psd2">
+            <div class="ledger-meta">
+              <h3>Pointer-Slot Decoding 2.0</h3>
+              <a class="ledger-domain" href="https://psd.bakeyzhang.dev/">psd.bakeyzhang.dev</a>
+              <div class="status-line">
+                <span class="tag tag-cobalt">v2.0.0</span>
+                <span class="tag">DOI 10.5281/zenodo.25436807</span>
+              </div>
+            </div>
+
+            <div class="ledger-body">
+              <p>
+                <span data-en>White-box multi-slot static-KV architecture extending pointer-based decoding across dynamic block KV updates, zero-padding 4-bit Hadamard quantization, hybrid-attention MoE carving, cross-turn execution DAGs, 3D spatial grounding, and indirect injection firewalls. Includes a 9-module (<code>M1–M9</code>) pure-CPU verification suite and the <code>v1.3.1</code> Apple MLX archive.</span>
+                <span data-zh>面向白盒多槽静态 KV 路由的系统架构规范，覆盖动态分块 KV 热更新、零填充 4-bit Hadamard 量化、混合注意力稀疏 MoE 雕刻、跨轮执行 DAG、三维空间锚定与间接注入防火墙。附带 9 模块（<code>M1–M9</code>）纯 CPU 可复现验证套件与 <code>v1.3.1</code> Apple MLX 归档。</span>
+              </p>
+
+              <dl class="spec-strip">
+                <div>
+                  <dt>
+                    <span data-en>Verification Suite</span>
+                    <span data-zh>验证套件</span>
+                  </dt>
+                  <dd>9 Modules (M1–M9) / CPU</dd>
+                </div>
+                <div>
+                  <dt>
+                    <span data-en>Edge 4-Bit MLX Baseline</span>
+                    <span data-zh>端侧 4-bit MLX 基线</span>
+                  </dt>
+                  <dd>169.15 MiB (M2 Ultra)</dd>
+                </div>
+                <div>
+                  <dt>
+                    <span data-en>Permanent Archive</span>
+                    <span data-zh>永久学术归档</span>
+                  </dt>
+                  <dd>Zenodo Concept DOI</dd>
+                </div>
+              </dl>
+
+              <div class="entry-actions">
+                <a class="action-main action-cobalt" href="https://psd.bakeyzhang.dev/">
+                  <span data-en>Open PSD 2.0</span>
+                  <span data-zh>打开 PSD 2.0 专站</span>
+                </a>
+                <a class="action-text" href="https://github.com/yes999zc/pointer-slot-decoding">GitHub</a>
+                <a class="action-text" href="https://doi.org/10.5281/zenodo.25436807">Zenodo DOI</a>
+                <a class="action-text" href="https://psd.bakeyzhang.dev/v1.3.1.html">
+                  <span data-en>v1.3.1 Archive</span>
+                  <span data-zh>v1.3.1 历史归档</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger-entry" id="entry-mcpsifter">
+            <div class="ledger-meta">
+              <h3><code>mcp-sifter</code></h3>
+              <a class="ledger-domain" href="https://mcpsifter.bakeyzhang.dev/">mcpsifter.bakeyzhang.dev</a>
+              <div class="status-line">
+                <span class="tag tag-live">v0.2.1</span>
+                <span class="tag">Apache-2.0</span>
+                <span class="tag">Zero Fine-Tuning</span>
+              </div>
+            </div>
+
+            <div class="ledger-body">
+              <p>
+                <span data-en>A transparent MCP routing proxy and Python SDK for large multi-server and OpenAPI-generated tool catalogs. Combines zero-rule Stage-0 schema denoising, online ridge-whitened multi-view retrieval, cross-encoder Boole conformal pruning for compound queries, and sub-millisecond <code>LoopGuard</code> and <code>TaintGuard</code> runtime interlocks without modifying model weights.</span>
+                <span data-zh>面向多服务聚合与大型 OpenAPI 转换目录的零微调 MCP 透明路由代理与 Python SDK。集成零规则 Stage-0 Schema 统计去噪、在线岭白化多视角召回、面向复合请求的交叉编码器 Boole 保形剪枝与亚毫秒级 <code>LoopGuard</code> / <code>TaintGuard</code> 运行时安全护栏。</span>
+              </p>
+
+              <dl class="spec-strip">
+                <div>
+                  <dt>
+                    <span data-en>Schema Denoising</span>
+                    <span data-zh>协议安全去噪</span>
+                  </dt>
+                  <dd>-44.7% to -70.9% bytes</dd>
+                </div>
+                <div>
+                  <dt>
+                    <span data-en>Prompt &amp; Uncached List Cost</span>
+                    <span data-zh>提示词与未缓存标价账单</span>
+                  </dt>
+                  <dd>-78.4% tok / -75.5% list USD</dd>
+                </div>
+                <div>
+                  <dt>
+                    <span data-en>Runtime Safety Guards</span>
+                    <span data-zh>运行时安全双护栏</span>
+                  </dt>
+                  <dd>96.0% TPR / 0.0% FPR</dd>
+                </div>
+              </dl>
+
+              <div class="entry-actions">
+                <a class="action-main action-verdigris" href="https://mcpsifter.bakeyzhang.dev/">
+                  <span data-en>Open mcp-sifter</span>
+                  <span data-zh>打开 mcp-sifter 专站</span>
+                </a>
+                <a class="action-text" href="https://github.com/yes999zc/mcp-sifter">GitHub</a>
+                <a class="action-text" href="https://github.com/yes999zc/mcp-sifter/releases/latest">
+                  <span data-en>Technical Report PDF (EN / 中文)</span>
+                  <span data-zh>中英文技术报告 PDF</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-muted" id="in-progress">
+      <div class="container">
+        <div class="band-head">
+          <h2>
+            <span data-en>Active Research Lines</span>
+            <span data-zh>持续推进中的开放研究方向</span>
+          </h2>
+          <p>
+            <span data-en>Upcoming open-source systems currently under experimental validation. Dedicated project sites will open upon release.</span>
+            <span data-zh>以下开源工程线正处于实验与真机验证阶段，发布后将开放独立站点与仓库。</span>
+          </p>
+        </div>
+
+        <div class="tracks-grid">
+          <article class="track-sheet">
+            <div class="track-head">
+              <h3>
+                <span data-en>Native-KV MCP</span>
+                <span data-zh>Native-KV MCP 原生路由引擎</span>
+              </h3>
+              <span class="tag tag-progress">
+                <span data-en>In progress</span>
+                <span data-zh>研发中</span>
+              </span>
+            </div>
+            <p>
+              <span data-en>White-box single-pass static-KV routing inside open-weight models—combining dynamic block KV hot-swapping, online ridge whitening, and multi-slot decoding to eliminate repeated JSON schema prefill overhead.</span>
+              <span data-zh>开源权重内部的白盒单遍静态 KV 路由——融合动态分块 KV 热插拔、在线岭白化与多槽单遍解码，消除大规模 MCP 目录下的重复 JSON Schema 预填充开销。</span>
+            </p>
+            <div class="track-foot">
+              <span>Planned host: mcp.bakeyzhang.dev</span>
+              <span data-en>Built on PSD 2.0 Layer 1</span>
+              <span data-zh>基于 PSD 2.0 第一层架构</span>
+            </div>
+          </article>
+
+          <article class="track-sheet">
+            <div class="track-head">
+              <h3>
+                <span data-en>Embodied Robotics</span>
+                <span data-zh>具身智能与边缘端任务规划</span>
+              </h3>
+              <span class="tag tag-progress">
+                <span data-en>In progress</span>
+                <span data-zh>研发中</span>
+              </span>
+            </div>
+            <p>
+              <span data-en>Structured multi-step action planning, canonical 3D spatial geometry grounding, and deterministic execution guards for resource-constrained edge robotics under 4-bit inference.</span>
+              <span data-zh>面向受限算力边缘机器人的结构化多步规划、规范三维空间几何锚定与确定性执行护栏，聚焦 4-bit 边缘推理下的可验证安全边界。</span>
+            </p>
+            <div class="track-foot">
+              <span>Planned host: robotics.bakeyzhang.dev</span>
+              <span data-en>Built on PSD 2.0 Layers 2–4</span>
+              <span data-zh>基于 PSD 2.0 第 2–4 层架构</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--ink); font-weight: 600;">Bakey Zhang (Cong Zhang)</strong>
+        <span data-en> — Independent AI Systems Research</span>
+        <span data-zh>（张聪）— 独立 AI 系统架构研究</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://psd.bakeyzhang.dev/">psd.bakeyzhang.dev</a></li>
+        <li><a href="https://mcpsifter.bakeyzhang.dev/">mcpsifter.bakeyzhang.dev</a></li>
+        <li><a href="https://github.com/yes999zc">GitHub</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.25436807">Zenodo</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var metaCS = document.querySelector('meta[name="color-scheme"]');
+      var langBtn = document.getElementById('lang-toggle');
+      var themeBtn = document.getElementById('theme-toggle');
+
+      function applyLang(lang) {
+        var next = lang === 'zh' ? 'zh' : 'en';
+        document.documentElement.dataset.lang = next;
+        document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('bz-lang', next); } catch (e) {}
+      }
+
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          applyLang(document.documentElement.dataset.lang === 'zh' ? 'en' : 'zh');
+        });
+      }
+
+      function getSystemScheme() {
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function getRenderedScheme() {
+        var c = metaCS ? metaCS.content : 'light dark';
+        if (c === 'dark' || c === 'light') return c;
+        return getSystemScheme();
+      }
+
+      if (themeBtn && metaCS) {
+        themeBtn.addEventListener('click', function () {
+          var target = getRenderedScheme() === 'dark' ? 'light' : 'dark';
+          var sys = getSystemScheme();
+          if (target === sys) {
+            try { localStorage.removeItem('bz-color-scheme'); } catch (e) {}
+            metaCS.content = 'light dark';
+          } else {
+            try { localStorage.setItem('bz-color-scheme', target); } catch (e) {}
+            metaCS.content = target;
+          }
+        });
+      }
+
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === 'bz-color-scheme' && metaCS) {
+          metaCS.content = (ev.newValue === 'light' || ev.newValue === 'dark') ? ev.newValue : 'light dark';
+        } else if (ev.key === 'bz-lang' && (ev.newValue === 'en' || ev.newValue === 'zh')) {
+          document.documentElement.dataset.lang = ev.newValue;
+          document.documentElement.lang = ev.newValue === 'zh' ? 'zh-CN' : 'en';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
