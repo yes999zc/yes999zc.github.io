@@ -26,7 +26,7 @@
 | Property | Scope | Repository | Status |
 | :--- | :--- | :--- | :--- |
 | **[`bakeyzhang.dev`](https://bakeyzhang.dev)** | Personal research hub & shared editorial design system (`DESIGN.md`) | [`yes999zc/yes999zc.github.io`](https://github.com/yes999zc/yes999zc.github.io) | Live |
-| **[`psd.bakeyzhang.dev`](https://psd.bakeyzhang.dev)** | **Pointer-Slot Decoding (PSD) 2.0** — Multi-slot static-KV architecture, `M1–M9` pure-CPU verification suite, `v1.3.1` archive (`DOI: 10.5281/zenodo.25436807`) | [`yes999zc/pointer-slot-decoding`](https://github.com/yes999zc/pointer-slot-decoding) | Live (`v2.0.0`) |
+| **[`psd.bakeyzhang.dev`](https://psd.bakeyzhang.dev)** | **Pointer-Slot Decoding (PSD) 2.0** — Scalable static-KV routing, conformal pruning, zero-padding 4-bit edge quantization & `v1.3.1` archive (`DOI: 10.5281/zenodo.25436807`) | [`yes999zc/pointer-slot-decoding`](https://github.com/yes999zc/pointer-slot-decoding) | Live (`v2.0.1`) |
 | **[`mcpsifter.bakeyzhang.dev`](https://mcpsifter.bakeyzhang.dev)** | **`mcp-sifter`** — Zero-training MCP catalog denoiser, 3-stage whitened conformal router & `103.8 µs` runtime safety proxy (`DOI: 10.5281/zenodo.25775704`) | [`yes999zc/mcp-sifter`](https://github.com/yes999zc/mcp-sifter) | Live (`v0.2.2`) |
 | `mcp.bakeyzhang.dev` · `robotics.bakeyzhang.dev` | Native-KV MCP & Embodied Robotics research pipelines | — | In Progress |
 
@@ -35,4 +35,4 @@
 ## Static Architecture
 
 - Zero-build bilingual (EN / 中文) static HTML/CSS/SVG served via GitHub Pages + Cloudflare DNS.
-- Shared visual tokens, typography (`Newsreader` + `IBM Plex Sans` / `Mono`), contrast rules, and WCAG-safe motion rules are specified in [`DESIGN.md`](DESIGN.md).
+- Shared visual tokens, typography (`Source Serif 4` + `Source Sans 3` / `JetBrains Mono`), contrast rules, and WCAG-safe motion rules are specified in [`DESIGN.md`](DESIGN.md).

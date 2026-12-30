@@ -13,7 +13,7 @@ All three surfaces share one coherent palette, spacing rhythm, accessibility flo
 | :--- | :--- | :--- | :--- | :--- |
 | **`bakeyzhang.dev`** | Experience (Calm Index) | `Source Serif 4` | Prussian Cobalt (`#1E40AF` / `#60A5FA`) | Orient visitors across Bakey Zhang's open-source AI architecture & agent infrastructure mainline in one viewport. |
 | **`mcpsifter.bakeyzhang.dev`** | Persuade (Developer Instrument) | `Schibsted Grotesk` | Precision Verdigris (`#0A6B63` / `#2DD4BF`) | Present `mcp-sifter` as a universal zero-training MCP routing & runtime safety proxy, provide 30-second setup, explain its 5 core mechanisms, and ground claims in cross-catalog benchmarks. |
-| **`psd.bakeyzhang.dev`** | Read (Technical Specification) | `Source Serif 4` | Prussian Cobalt (`#1E40AF` / `#60A5FA`) + Verdigris cross-links | Present the PSD 2.0 multi-slot static-KV architecture, 9-module (`M1–M9`) pure-CPU verification suite, and `v1.3.1` postmortem archive with monograph clarity. |
+| **`psd.bakeyzhang.dev`** | Read (Technical Specification) | `Source Serif 4` | Prussian Cobalt (`#1E40AF` / `#60A5FA`) + Verdigris cross-links | Present the PSD 2.0 scalable static-KV architecture, 3-pillar pure-CPU verification suite, Apple MLX runtime baseline, and `v1.3.1` postmortem archive with monograph clarity. |
 
 ---
 

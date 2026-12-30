@@ -26,14 +26,14 @@
   <rect x="620" y="76" width="552" height="206" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
   <rect x="638" y="92" width="286" height="24" rx="5" fill="#ECFDF9" stroke="#5EEAD4"/>
   <text x="781" y="108" text-anchor="middle" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#0A6B63">黑盒协议代理层 · 零微调即插即用</text>
-  <text x="638" y="142" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16.5" font-weight="700" fill="#0A6B63">mcp-sifter (v0.2.1)</text>
+  <text x="638" y="142" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16.5" font-weight="700" fill="#0A6B63">mcp-sifter (v0.2.2)</text>
   <line x1="585" y1="179" x2="615" y2="179" stroke="#506075" stroke-width="1.8" marker-start="url(#arr-cobalt)" marker-end="url(#arr-teal)"/>
   <text x="46" y="172" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" font-weight="700" fill="#1E40AF">工作位置:</text>
   <text x="134" y="172" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" fill="#334155">Transformer 内部 KV Cache 与轻量路由头</text>
   <text x="46" y="206" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" font-weight="700" fill="#1E40AF">核心目标:</text>
-  <text x="134" y="206" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" fill="#334155">消除重复预填充、4-bit 稳态、跨轮 DAG 与 3D 锚定</text>
+  <text x="134" y="206" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" fill="#334155">动态分块 KV 白化、保形剪枝与零填充 4-bit 稳态</text>
   <text x="46" y="240" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" font-weight="700" fill="#1E40AF">验证产出:</text>
-  <text x="134" y="240" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" fill="#334155">M1–M9 纯 CPU 套件 + M2 Ultra 169.15 MiB 归档</text>
+  <text x="134" y="240" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" fill="#334155">三大静态 KV 纯 CPU 套件 + M2 Ultra 169.15 MiB 基线</text>
   <text x="638" y="172" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" font-weight="700" fill="#0A6B63">工作位置:</text>
   <text x="726" y="172" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" fill="#334155">任意 MCP 客户端与上游 Server 之间（stdio / HTTP）</text>
   <text x="638" y="206" font-family="'Source Sans 3', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" font-weight="700" fill="#0A6B63">核心目标:</text>

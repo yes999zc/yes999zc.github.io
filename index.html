@@ -885,8 +885,8 @@
                 <div>
                   <a href="https://psd.bakeyzhang.dev/">Pointer-Slot Decoding (PSD 2.0)</a>
                   <span class="index-sub">
-                    <span data-en>White-box static-KV architecture &amp; 9-module suite (M1–M9)</span>
-                    <span data-zh>白盒静态 KV 架构规范与 9 模块验证套件（M1–M9）</span>
+                    <span data-en>White-box static-KV routing, conformal pruning &amp; 4-bit edge suite</span>
+                    <span data-zh>白盒静态 KV 路由、保形剪枝与 4-bit 端侧验证套件</span>
                   </span>
                 </div>
               </div>
@@ -969,24 +969,24 @@
               <h3 class="title-with-icon"><svg class="proj-icon ic-cobalt" style="margin:0;inline-size:1.3rem;block-size:1.3rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/></svg><span>Pointer-Slot Decoding 2.0</span></h3>
               <a class="ledger-domain" href="https://psd.bakeyzhang.dev/">psd.bakeyzhang.dev</a>
               <div class="status-line">
-                <span class="tag tag-cobalt">v2.0.0</span>
+                <span class="tag tag-cobalt">v2.0.1</span>
                 <span class="tag">DOI 10.5281/zenodo.25436807</span>
               </div>
             </div>
 
             <div class="ledger-body">
               <p>
-                <span data-en>White-box multi-slot static-KV architecture extending pointer-based decoding across dynamic block KV updates, zero-padding 4-bit Hadamard quantization, hybrid-attention MoE carving, cross-turn execution DAGs, 3D spatial grounding, and indirect injection firewalls. Includes a 9-module (<code>M1–M9</code>) pure-CPU verification suite and the <code>v1.3.1</code> Apple MLX archive.</span>
-                <span data-zh>面向白盒多槽静态 KV 路由的系统架构规范，覆盖动态分块 KV 热更新、零填充 4-bit Hadamard 量化、混合注意力稀疏 MoE 雕刻、跨轮执行 DAG、三维空间锚定与间接注入防火墙。附带 9 模块（<code>M1–M9</code>）纯 CPU 可复现验证套件与 <code>v1.3.1</code> Apple MLX 归档。</span>
+                <span data-en>White-box single-KV pointer-slot architecture solving three core inference bottlenecks: dynamic block-KV caching with unified RoPE and online ridge whitening, extended-real <code>Mondrian-k</code> conformal slot pruning with three-state edge-cloud escalation, and zero-padding Paley-Kronecker 4-bit Hadamard quantization paired with the preserved <code>169.15 MiB</code> Apple M2 Ultra MLX runtime.</span>
+                <span data-zh>面向白盒单 KV 指针槽推理的核心架构规范，聚焦破解动态分块 KV 统一 RoPE 与在线岭白化、扩展实数域 <code>Mondrian-k</code> 保形剪枝与三态端云升级、以及零填充 Paley-Kronecker 4-bit 量化三项底座瓶颈，并保留 <code>169.15 MiB</code> Apple M2 Ultra MLX 实机基线。</span>
               </p>
 
               <dl class="spec-strip">
                 <div>
                   <dt>
-                    <span data-en>Verification Suite</span>
-                    <span data-zh>验证套件</span>
+                    <span data-en>Core Verification</span>
+                    <span data-zh>核心纯 CPU 验证</span>
                   </dt>
-                  <dd>9 Modules (M1–M9) / CPU</dd>
+                  <dd>3 Static-KV Pillars / 5 Seeds</dd>
                 </div>
                 <div>
                   <dt>
@@ -1110,8 +1110,8 @@
             </p>
             <div class="track-foot">
               <span>Planned host: mcp.bakeyzhang.dev</span>
-              <span data-en>Built on PSD 2.0 Layer 1</span>
-              <span data-zh>基于 PSD 2.0 第一层架构</span>
+              <span data-en>Native Static-KV Engine</span>
+              <span data-zh>原生静态 KV 路由引擎</span>
             </div>
           </article>
 
@@ -1133,8 +1133,8 @@
             </p>
             <div class="track-foot">
               <span>Planned host: robotics.bakeyzhang.dev</span>
-              <span data-en>Built on PSD 2.0 Layers 2–4</span>
-              <span data-zh>基于 PSD 2.0 第 2–4 层架构</span>
+              <span data-en>Edge Spatial &amp; Planning Stack</span>
+              <span data-zh>边缘空间与规划栈</span>
             </div>
           </article>
         </div>
