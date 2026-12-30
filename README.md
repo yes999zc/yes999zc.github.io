@@ -1,9 +1,38 @@
+<div align="center">
+
 # bakeyzhang.dev
 
-Personal research and open-source systems hub for Bakey Zhang (Cong Zhang), covering AI architecture and agent infrastructure:
+### *Research & Open-Source AI Systems Hub — Cong Zhang (Bakey)*
 
-- **Pointer-Slot Decoding (PSD 2.0)** ([psd.bakeyzhang.dev](https://psd.bakeyzhang.dev)) — Multi-slot static-KV routing architecture, 9-module (`M1–M9`) pure-CPU verification suite, and `v1.3.1` engineering postmortem archive (`DOI: 10.5281/zenodo.25436807`).
-- **`mcp-sifter`** ([mcpsifter.bakeyzhang.dev](https://mcpsifter.bakeyzhang.dev)) — Zero-training MCP tool catalog denoiser, 3-stage whitened conformal router, and sub-millisecond runtime safety proxy (`Apache-2.0`).
-- **In Progress** — Native-KV MCP (`mcp.bakeyzhang.dev`) and Embodied Robotics (`robotics.bakeyzhang.dev`).
+<p>
+  <a href="https://bakeyzhang.dev"><img src="https://img.shields.io/badge/Live_Hub-bakeyzhang.dev-1E40AF.svg?logo=githubpages&logoColor=white" alt="bakeyzhang.dev"></a>
+  <a href="https://psd.bakeyzhang.dev"><img src="https://img.shields.io/badge/Architecture-PSD_2.0-0A6B63.svg" alt="PSD 2.0"></a>
+  <a href="https://mcpsifter.bakeyzhang.dev"><img src="https://img.shields.io/badge/MCP_Proxy-mcp--sifter_v0.2.1-16A34A.svg" alt="mcp-sifter"></a>
+  <a href="DESIGN.md"><img src="https://img.shields.io/badge/Design_System-DESIGN.md-B45309.svg" alt="DESIGN.md"></a>
+</p>
 
-See [DESIGN.md](DESIGN.md) for the shared `*.bakeyzhang.dev` design system specification.
+**[Live Site (`bakeyzhang.dev`)](https://bakeyzhang.dev) · [PSD 2.0 (`psd.bakeyzhang.dev`)](https://psd.bakeyzhang.dev) · [mcp-sifter (`mcpsifter.bakeyzhang.dev`)](https://mcpsifter.bakeyzhang.dev) · [GitHub Profile](https://github.com/yes999zc)**
+
+<br/>
+
+<img src="assets/stack_comparison_en.svg" alt="AI Systems Stack Comparison across Black-Box Proxy and White-Box Static-KV Architecture" width="98%"/>
+
+</div>
+
+---
+
+## Live Subdomains & Repositories
+
+| Property | Scope | Repository | Status |
+| :--- | :--- | :--- | :--- |
+| **[`bakeyzhang.dev`](https://bakeyzhang.dev)** | Personal research hub & shared editorial design system (`DESIGN.md`) | [`yes999zc/yes999zc.github.io`](https://github.com/yes999zc/yes999zc.github.io) | Live |
+| **[`psd.bakeyzhang.dev`](https://psd.bakeyzhang.dev)** | **Pointer-Slot Decoding (PSD) 2.0** — Multi-slot static-KV architecture, `M1–M9` pure-CPU verification suite, `v1.3.1` archive (`DOI: 10.5281/zenodo.25436807`) | [`yes999zc/pointer-slot-decoding`](https://github.com/yes999zc/pointer-slot-decoding) | Live (`v2.0.0`) |
+| **[`mcpsifter.bakeyzhang.dev`](https://mcpsifter.bakeyzhang.dev)** | **`mcp-sifter`** — Zero-training MCP catalog denoiser, 3-stage whitened conformal router & `103.8 µs` runtime safety proxy | [`yes999zc/mcp-sifter`](https://github.com/yes999zc/mcp-sifter) | Live (`v0.2.1`) |
+| `mcp.bakeyzhang.dev` · `robotics.bakeyzhang.dev` | Native-KV MCP & Embodied Robotics research pipelines | — | In Progress |
+
+---
+
+## Static Architecture
+
+- Zero-build bilingual (EN / 中文) static HTML/CSS/SVG served via GitHub Pages + Cloudflare DNS.
+- Shared visual tokens, typography (`Newsreader` + `IBM Plex Sans` / `Mono`), contrast rules, and WCAG-safe motion rules are specified in [`DESIGN.md`](DESIGN.md).
