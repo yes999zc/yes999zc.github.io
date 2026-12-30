@@ -437,6 +437,47 @@
       text-decoration: none;
       color: var(--ink);
     }
+    .proj-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+    .proj-icon {
+      inline-size: 1.15rem;
+      block-size: 1.15rem;
+      margin-block-start: 0.16rem;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+    }
+    .proj-icon.ic-cobalt { color: var(--cobalt); }
+    .proj-icon.ic-verdigris { color: var(--verdigris); }
+    .proj-icon.ic-ochre { color: var(--ochre); }
+    .title-with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .peer-plate {
+      margin: 0 0 2rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #F8FAFC;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .peer-plate img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .peer-plate img {
+        filter: brightness(0.95) contrast(1.02);
+      }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .peer-plate img {
+      filter: brightness(0.95) contrast(1.02);
+    }
     .index-item a:hover { color: var(--cobalt); text-decoration: underline; }
     .index-item .index-sub {
       display: block;
@@ -839,32 +880,41 @@
           </div>
           <ul class="index-list">
             <li class="index-item">
-              <div>
-                <a href="https://psd.bakeyzhang.dev/">Pointer-Slot Decoding (PSD 2.0)</a>
-                <span class="index-sub">
-                  <span data-en>White-box static-KV architecture &amp; 9-module suite (M1–M9)</span>
-                  <span data-zh>白盒静态 KV 架构规范与 9 模块验证套件（M1–M9）</span>
-                </span>
+              <div class="proj-row">
+                <svg class="proj-icon ic-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/></svg>
+                <div>
+                  <a href="https://psd.bakeyzhang.dev/">Pointer-Slot Decoding (PSD 2.0)</a>
+                  <span class="index-sub">
+                    <span data-en>White-box static-KV architecture &amp; 9-module suite (M1–M9)</span>
+                    <span data-zh>白盒静态 KV 架构规范与 9 模块验证套件（M1–M9）</span>
+                  </span>
+                </div>
               </div>
               <span class="index-host host-cobalt">psd.*</span>
             </li>
             <li class="index-item">
-              <div>
-                <a href="https://mcpsifter.bakeyzhang.dev/"><code>mcp-sifter</code></a>
-                <span class="index-sub">
-                  <span data-en>Zero-training MCP tool router &amp; runtime safety proxy</span>
-                  <span data-zh>零微调 MCP 工具路由与运行时安全代理</span>
-                </span>
+              <div class="proj-row">
+                <svg class="proj-icon ic-verdigris" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg>
+                <div>
+                  <a href="https://mcpsifter.bakeyzhang.dev/"><code>mcp-sifter</code></a>
+                  <span class="index-sub">
+                    <span data-en>Zero-training MCP tool router &amp; runtime safety proxy</span>
+                    <span data-zh>零微调 MCP 工具路由与运行时安全代理</span>
+                  </span>
+                </div>
               </div>
               <span class="index-host host-verdigris">mcpsifter.*</span>
             </li>
             <li class="index-item">
-              <div>
-                <a href="#in-progress">Native-KV MCP</a>
-                <span class="index-sub">
-                  <span data-en>Single-pass open-weight routing engine</span>
-                  <span data-zh>开源权重单遍静态 KV 路由引擎</span>
-                </span>
+              <div class="proj-row">
+                <svg class="proj-icon ic-ochre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17.5 12 22l9-4.5"/></svg>
+                <div>
+                  <a href="#in-progress">Native-KV MCP</a>
+                  <span class="index-sub">
+                    <span data-en>Single-pass open-weight routing engine</span>
+                    <span data-zh>开源权重单遍静态 KV 路由引擎</span>
+                  </span>
+                </div>
               </div>
               <span class="index-host host-ochre">
                 <span data-en>In progress</span>
@@ -872,15 +922,18 @@
               </span>
             </li>
             <li class="index-item">
-              <div>
-                <a href="#in-progress">
-                  <span data-en>Embodied Robotics</span>
-                  <span data-zh>具身智能与边缘规划</span>
-                </a>
-                <span class="index-sub">
-                  <span data-en>Edge multi-step planning &amp; 3D spatial grounding</span>
-                  <span data-zh>边缘端多步任务规划与三维空间锚定</span>
-                </span>
+              <div class="proj-row">
+                <svg class="proj-icon ic-ochre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>
+                <div>
+                  <a href="#in-progress">
+                    <span data-en>Embodied Robotics</span>
+                    <span data-zh>具身智能与边缘规划</span>
+                  </a>
+                  <span class="index-sub">
+                    <span data-en>Edge multi-step planning &amp; 3D spatial grounding</span>
+                    <span data-zh>边缘端多步任务规划与三维空间锚定</span>
+                  </span>
+                </div>
               </div>
               <span class="index-host host-ochre">
                 <span data-en>In progress</span>
@@ -905,10 +958,15 @@
           </p>
         </div>
 
+        <figure class="peer-plate">
+          <img data-en src="assets/stack_comparison_en.svg" alt="Side-by-side peer comparison of White-Box PSD 2.0 vs Black-Box mcp-sifter" width="1200" height="304">
+          <img data-zh src="assets/stack_comparison_zh.svg" alt="白盒静态 KV 内核（PSD 2.0）与黑盒协议代理（mcp-sifter）平级分工对照图" width="1200" height="304">
+        </figure>
+
         <div class="ledger">
           <article class="ledger-entry" id="entry-psd2">
             <div class="ledger-meta">
-              <h3>Pointer-Slot Decoding 2.0</h3>
+              <h3 class="title-with-icon"><svg class="proj-icon ic-cobalt" style="margin:0;inline-size:1.3rem;block-size:1.3rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/></svg><span>Pointer-Slot Decoding 2.0</span></h3>
               <a class="ledger-domain" href="https://psd.bakeyzhang.dev/">psd.bakeyzhang.dev</a>
               <div class="status-line">
                 <span class="tag tag-cobalt">v2.0.0</span>
@@ -963,7 +1021,7 @@
 
           <article class="ledger-entry" id="entry-mcpsifter">
             <div class="ledger-meta">
-              <h3><code>mcp-sifter</code></h3>
+              <h3 class="title-with-icon"><svg class="proj-icon ic-verdigris" style="margin:0;inline-size:1.3rem;block-size:1.3rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg><code>mcp-sifter</code></h3>
               <a class="ledger-domain" href="https://mcpsifter.bakeyzhang.dev/">mcpsifter.bakeyzhang.dev</a>
               <div class="status-line">
                 <span class="tag tag-live">v0.2.1</span>
@@ -1035,7 +1093,8 @@
         <div class="tracks-grid">
           <article class="track-sheet">
             <div class="track-head">
-              <h3>
+              <h3 class="title-with-icon">
+                <svg class="proj-icon ic-ochre" style="margin:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17.5 12 22l9-4.5"/></svg>
                 <span data-en>Native-KV MCP</span>
                 <span data-zh>Native-KV MCP 原生路由引擎</span>
               </h3>
@@ -1057,7 +1116,8 @@
 
           <article class="track-sheet">
             <div class="track-head">
-              <h3>
+              <h3 class="title-with-icon">
+                <svg class="proj-icon ic-ochre" style="margin:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>
                 <span data-en>Embodied Robotics</span>
                 <span data-zh>具身智能与边缘端任务规划</span>
               </h3>
