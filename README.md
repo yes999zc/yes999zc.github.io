@@ -7,7 +7,7 @@
 <p>
   <a href="https://bakeyzhang.dev"><img src="https://img.shields.io/badge/Live_Hub-bakeyzhang.dev-1E40AF.svg?logo=githubpages&logoColor=white" alt="bakeyzhang.dev"></a>
   <a href="https://psd.bakeyzhang.dev"><img src="https://img.shields.io/badge/Architecture-PSD_2.0-0A6B63.svg" alt="PSD 2.0"></a>
-  <a href="https://mcpsifter.bakeyzhang.dev"><img src="https://img.shields.io/badge/MCP_Proxy-mcp--sifter_v0.2.1-16A34A.svg" alt="mcp-sifter"></a>
+  <a href="https://mcpsifter.bakeyzhang.dev"><img src="https://img.shields.io/badge/MCP_Proxy-mcp--sifter_v0.2.2-16A34A.svg" alt="mcp-sifter"></a>
   <a href="DESIGN.md"><img src="https://img.shields.io/badge/Design_System-DESIGN.md-B45309.svg" alt="DESIGN.md"></a>
 </p>
 
@@ -27,7 +27,7 @@
 | :--- | :--- | :--- | :--- |
 | **[`bakeyzhang.dev`](https://bakeyzhang.dev)** | Personal research hub & shared editorial design system (`DESIGN.md`) | [`yes999zc/yes999zc.github.io`](https://github.com/yes999zc/yes999zc.github.io) | Live |
 | **[`psd.bakeyzhang.dev`](https://psd.bakeyzhang.dev)** | **Pointer-Slot Decoding (PSD) 2.0** — Multi-slot static-KV architecture, `M1–M9` pure-CPU verification suite, `v1.3.1` archive (`DOI: 10.5281/zenodo.25436807`) | [`yes999zc/pointer-slot-decoding`](https://github.com/yes999zc/pointer-slot-decoding) | Live (`v2.0.0`) |
-| **[`mcpsifter.bakeyzhang.dev`](https://mcpsifter.bakeyzhang.dev)** | **`mcp-sifter`** — Zero-training MCP catalog denoiser, 3-stage whitened conformal router & `103.8 µs` runtime safety proxy | [`yes999zc/mcp-sifter`](https://github.com/yes999zc/mcp-sifter) | Live (`v0.2.1`) |
+| **[`mcpsifter.bakeyzhang.dev`](https://mcpsifter.bakeyzhang.dev)** | **`mcp-sifter`** — Zero-training MCP catalog denoiser, 3-stage whitened conformal router & `103.8 µs` runtime safety proxy (`DOI: 10.5281/zenodo.25775704`) | [`yes999zc/mcp-sifter`](https://github.com/yes999zc/mcp-sifter) | Live (`v0.2.2`) |
 | `mcp.bakeyzhang.dev` · `robotics.bakeyzhang.dev` | Native-KV MCP & Embodied Robotics research pipelines | — | In Progress |
 
 ---
